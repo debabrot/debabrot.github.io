@@ -6,7 +6,6 @@ categories:
 tags:
     - lightgbm
     - llm
-    - deepseek
     - experiments
 layout: single
 ---
@@ -50,15 +49,15 @@ The LLM's edits improved the model on the data it could see, then hurt it on new
 
 Hiding the feature names (`f0`, `f1`, …) made almost no difference. Knowing that a column is "rain_mm" didn't help it choose.
 
-The whole run cost **$0.65** with DeepSeek V4.1 Flash. Cost wasn't the problem.
+The whole run cost **$0.65** with DeepSeek V4.1 Flash.
 
 ## What I still wonder
 
-The MIT result had something to fix: their model got stuck in reasoning loops, and the edit broke the loops. They also found the same approach didn't help a model that rarely looped. Editing can repair a flaw; it can't add an ability the model never had.
+This isn't the full experiment. I ran one of the three planned runs per seed, with one cheap model. The complete version, with three runs per seed, a frontier model like Claude Fable 5.2, and a test on a model that's deliberately broken, would cost well over $100. As a solo experiment, that's where I stopped.
 
-My LightGBM model had no such flaw. It was already well tuned, so there was nothing for the LLM to repair.
+So the open question: would the full version change the answer? A stronger model might spot what a cheap one misses, especially in a model with real problems to fix.
 
-This was also one cheap model and one run per seed. I'd love to see a lab try it with something like Claude Fable 5.2, on a supervised model that's genuinely broken somewhere. It would cost far more than retraining. But if it finds fixes that numbers alone miss, it would be worth every token.
+If it does, it's worth paying for, but only where the gain is worth more than the bill. Retraining costs almost nothing. A $100 LLM edit makes sense only when the model's mistakes are expensive: pricing, fraud or demand forecasting, where a 1% gain is real money.
 
 For now: the boring approach wins.
 
